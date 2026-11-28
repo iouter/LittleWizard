@@ -1,6 +1,5 @@
 using LittleWizard.LittleWizardCode.Api.Powers;
 using LittleWizard.LittleWizardCode.Powers.Elements;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -22,7 +21,7 @@ public class OceanusFormPower : LittleWizardPower
         if (enemies == null || enemies.Count == 0)
             return;
 
-        var target = Owner.CombatState.RunState.Rng.CombatTargets.NextItem(enemies);
+        var target = Owner.CombatState!.RunState.Rng.CombatTargets.NextItem(enemies);
         if (target == null)
             return;
 

@@ -17,10 +17,15 @@ public class FlatTumble()
         await CommonActions.CardBlock(this, play);
     }
 
-    protected override PileType GetResultPileTypeForCardPlay()
+    protected override CardLocation GetResultLocationForCardPlay()
     {
-        var result = base.GetResultPileTypeForCardPlay();
-        return result != PileType.Discard ? result : PileType.Hand;
+        var result = base.GetResultLocationForCardPlay();
+        if (result.pileType != PileType.Discard)
+        {
+            return result;
+        }
+        result.pileType = PileType.Hand;
+        return result;
     }
 
     protected override void OnUpgrade()

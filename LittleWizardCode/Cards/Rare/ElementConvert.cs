@@ -55,13 +55,14 @@ public class ElementConvert()
         await AnimationHelper.TriggerCastAnimationOwner(this);
     }
 
-    protected override PileType GetResultPileTypeForCardPlay()
+    protected override CardLocation GetResultLocationForCardPlay()
     {
-        if (!IsUpgraded)
+        var result = base.GetResultLocationForCardPlay();
+        if (!IsUpgraded || result.pileType != PileType.Discard)
         {
-            return base.GetResultPileTypeForCardPlay();
+            return result;
         }
-        var result = base.GetResultPileTypeForCardPlay();
-        return result != PileType.Discard ? result : PileType.Hand;
+        result.pileType = PileType.Hand;
+        return result;
     }
 }

@@ -17,10 +17,15 @@ public class EndlessWall()
         await CommonActions.CardBlock(this, cardPlay);
     }
 
-    protected override PileType GetResultPileTypeForCardPlay()
+    protected override CardLocation GetResultLocationForCardPlay()
     {
-        var result = base.GetResultPileTypeForCardPlay();
-        return result != PileType.Discard ? result : PileType.Draw;
+        var result = base.GetResultLocationForCardPlay();
+        if (result.pileType != PileType.Discard)
+        {
+            return result;
+        }
+        result.pileType = PileType.Draw;
+        return result;
     }
 
     protected override void OnUpgrade()
