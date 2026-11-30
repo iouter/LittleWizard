@@ -53,7 +53,7 @@ public class Fireline()
         );
         foreach (var enemy in CombatState!.HittableEnemies)
         {
-            VfxCmd.PlayOnCreatureCenter(enemy, VfxPaths.FireElement);
+            VfxCompat.PlayOnCreatureCenter(enemy, VfxPaths.FireElement);
         }
     }
 
