@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using LittleWizard.LittleWizardCode.Api;
 using LittleWizard.LittleWizardCode.Api.Animation;
 using LittleWizard.LittleWizardCode.Api.Cards;
 using MegaCrit.Sts2.Core.Commands;
@@ -20,7 +21,7 @@ public class ErosionRay()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        VfxCmd.PlayOnCreature(Owner.Creature, "vfx/vfx_erosion_ray");
+        VfxCompat.PlayOnCreature(Owner.Creature, "vfx/vfx_erosion_ray");
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
         ArgumentNullException.ThrowIfNull(play.Target);
         var debuffs = play.Target.Powers.Where(p => p.Type == PowerType.Debuff).ToList();

@@ -43,7 +43,7 @@ public class FireElement : BaseElement
 
         if (damage > 0)
         {
-            VfxCmd.PlayOnCreatureCenter(Owner, VfxPaths.FireElement);
+            VfxCompat.PlayOnCreatureCenter(Owner, VfxPaths.FireElement);
             await CreatureCmd.Damage(
                 new ThrowingPlayerChoiceContext(),
                 Owner,

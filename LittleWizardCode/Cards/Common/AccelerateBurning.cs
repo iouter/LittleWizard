@@ -39,7 +39,7 @@ public class AccelerateBurning()
             Owner.Creature,
             this
         );
-        VfxCmd.PlayOnCreatureCenter(cardPlay.Target!, VfxPaths.FireElement);
+        VfxCompat.PlayOnCreatureCenter(cardPlay.Target!, VfxPaths.FireElement);
         await AnimationHelper.TriggerCastAnimationOwner(this);
     }
 
